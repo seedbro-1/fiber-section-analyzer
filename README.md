@@ -98,4 +98,6 @@ fiber-analyze batch path/to/images --out out_batch
 ## 后端选择建议
 
 - **分割后端**：日常开发、无 GPU 环境与 CI 自动化测试使用默认的 `watershed`；大批量高密集紧贴截面（追求更高检出率与圆度精度）建议安装 `.[cellpose]` 并切换到 `--segment-backend cellpose --gpu`。
-- **质量门控后端**：默认 `physics` 在 256×256 原分辨率下计算拉普拉斯方差、Tenengrad 与动态范围，无模型权重依赖且抗跨批次光照漂移；如已积累特定倍率标注与权重，可切换 `--quality-backend cnn --cnn-model <path.pt>`。
+- **质量门控后端**：
+  - 默认 `physics` 在 256×256 原分辨率下计算拉普拉斯方差、Tenengrad 与动态范围，无模型权重依赖且不存在 CNN 跨批次概率漂移。**适用边界**：它仅用于拦截空白背景与明显离焦模糊，无法识别“成像清晰但制样破损（如斜切、压溃、严重裂纹）”的区域；
+  - 如需语义级制样质量筛选且已积累特定倍率标注与权重，可切换 `--quality-backend cnn --cnn-model <path.pt>`（后续 v0.2 规划升级为预训练视觉特征 + 域泛化增强的跨批次稳健分类器）。
