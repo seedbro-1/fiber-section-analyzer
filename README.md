@@ -1,10 +1,8 @@
 # fiber-section-analyzer
 
-![CI](https://github.com/YOUR_USERNAME/fiber-section-analyzer/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/seedbro-1/fiber-section-analyzer/actions/workflows/ci.yml/badge.svg)
 
 自动化纤维截面显微图像分析工具：集成**实例分割**、**256px 区域质量门控**、**KDTree 局部密度主区 ROI 提取**、**分裂对与残片几何过滤**，以及**极值（头尾各 5 根）人工复核闭环**，一键输出逐根审计表、单视野统计汇总与可视化诊断图。
-
-> **说明**：请将上方 CI badge 中的 `YOUR_USERNAME` 替换为你的 GitHub 用户名。
 
 ## 核心流水线
 
@@ -24,10 +22,12 @@
 ### 安装
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/fiber-section-analyzer.git
+git clone https://github.com/seedbro-1/fiber-section-analyzer.git
 cd fiber-section-analyzer
 pip install -e .
 ```
+
+> Gitee 镜像：https://gitee.com/seedbro/fiber-section-analyzer
 
 如需开发测试工具（`pytest`、`ruff`）或 Cellpose 后端：
 
