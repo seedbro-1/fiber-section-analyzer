@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "fiber-section-analyzer"
-version = "0.1.0"
+version = "0.2.0"
 description = "Automated fiber cross-section instance segmentation, quality gating, ROI detection, and statistical reporting."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -20,6 +20,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+onnx = ["onnxruntime>=1.17"]
+excel = ["openpyxl>=3.1"]
 cellpose = ["cellpose>=3.0", "torch>=2.1"]
 cnn = ["torch>=2.1"]
 dev = ["pytest>=8.0", "ruff>=0.6"]

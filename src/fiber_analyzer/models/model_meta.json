@@ -1,0 +1,99 @@
+{
+  "model_name": "fiber_20x_student",
+  "onnx_file": "fiber_20x_student.onnx",
+  "onnx_size_bytes": 4242818,
+  "onnx_size_mb": 4.046,
+  "architecture": "MiniCellposeNet",
+  "model_config": {
+    "c0": 8,
+    "c1": 24,
+    "c2": 48,
+    "c3": 96,
+    "c4": 160
+  },
+  "checkpoint_epoch": 85,
+  "val_metrics": {
+    "val_loss": 0.8921728432178497,
+    "val_cp_mae": 0.7861065156757832,
+    "val_fg_iou": 0.9467457114099231,
+    "val_flow_cos": 0.9910095557570457
+  },
+  "opset_version": 17,
+  "input_name": "input",
+  "output_name": "output",
+  "output_channels": [
+    "dP_y",
+    "dP_x",
+    "cellprob_logit"
+  ],
+  "downsample_factor": 2,
+  "pad_multiple": 16,
+  "pad_mode": "reflect",
+  "normalization": "p01_p99_stride2",
+  "decoder_params": {
+    "cellprob_threshold": 0.0,
+    "niter": 32,
+    "linear_steps": 16,
+    "step_scale": 0.2,
+    "min_size_2x": 12,
+    "min_area_full": 50,
+    "smooth_sigma": 1.3,
+    "smooth_thresh": 0.485
+  },
+  "verify": {
+    "fuse_max_abs_diff_512": 1.239776611328125e-05,
+    "ort_max_abs_diff_512": 1.0371208190917969e-05,
+    "ort_mean_abs_diff_512": 1.2263728876860114e-06,
+    "ort_max_abs_diff_1536x2016": 1.71661376953125e-05,
+    "ort_mean_abs_diff_1536x2016": 9.801592568692286e-07,
+    "pytorch_cpu_1536x2016_sec": 1.2566,
+    "ort_cpu_best_threads": 12,
+    "ort_cpu_best_median_sec": 0.6964,
+    "ort_cpu_bench": [
+      {
+        "intra_op_threads": 0,
+        "median_sec": 0.8455,
+        "runs_sec": [
+          0.8837,
+          0.8455,
+          0.8296
+        ]
+      },
+      {
+        "intra_op_threads": 4,
+        "median_sec": 1.1034,
+        "runs_sec": [
+          1.1147,
+          1.1034,
+          1.0689
+        ]
+      },
+      {
+        "intra_op_threads": 8,
+        "median_sec": 0.7943,
+        "runs_sec": [
+          0.7943,
+          0.7913,
+          0.795
+        ]
+      },
+      {
+        "intra_op_threads": 12,
+        "median_sec": 0.6964,
+        "runs_sec": [
+          0.7207,
+          0.6964,
+          0.6885
+        ]
+      }
+    ],
+    "orig_2x_shape": [
+      1522,
+      2016
+    ],
+    "padded_2x_shape": [
+      1536,
+      2016
+    ]
+  }
+}

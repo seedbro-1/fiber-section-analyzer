@@ -13,15 +13,27 @@ def _add_shared_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--out", type=Path, required=True, help="Output directory")
     parser.add_argument(
         "--segment-backend",
-        choices=["watershed", "cellpose"],
+        choices=["watershed", "onnx", "cellpose"],
         default="watershed",
         help="Instance segmentation backend (default: watershed)",
     )
     parser.add_argument(
         "--quality-backend",
-        choices=["physics", "cnn", "none"],
+        choices=["physics", "unbiased_v4", "cnn", "none"],
         default="physics",
-        help="256px tile quality gating backend (default: physics)",
+        help="Quality gating backend (default: physics)",
+    )
+    parser.add_argument(
+        "--onnx-model",
+        type=Path,
+        default=None,
+        help="Custom .onnx model path (defaults to bundled fiber_20x_student.onnx)",
+    )
+    parser.add_argument(
+        "--onnx-threads",
+        type=int,
+        default=0,
+        help="ORT CPU intra-op thread count (0 = runtime default)",
     )
     parser.add_argument("--cnn-model", type=Path, default=None, help="Path to TileNet .pt weights")
     parser.add_argument("--cellpose-model", default="cpsam_v2", help="Cellpose model name or path")
@@ -32,8 +44,18 @@ def _add_shared_args(parser: argparse.ArgumentParser) -> None:
     )
     parser.add_argument("--gpu", action="store_true", help="Enable CUDA for Cellpose")
     parser.add_argument("--invert", action="store_true", help="Invert grayscale polarity")
-    parser.add_argument("--clahe", action="store_true", help="Apply CLAHE preprocessing")
+    parser.add_argument("--clahe", action="store_true", help="Apply CLAHE for segmentation only")
     parser.add_argument("--tails", type=int, default=5, help="Extreme fibers per tail to review")
+    parser.add_argument(
+        "--best1",
+        action="store_true",
+        help="Batch mode: select 1 lowest-excl_rate field per sample into best1_summary.csv",
+    )
+    parser.add_argument(
+        "--check-overlap",
+        action="store_true",
+        help="Batch mode: run same-scale SIFT overlap screening into overlap_pairs.json",
+    )
 
 
 def _config_from_args(args: argparse.Namespace) -> PipelineConfig:
@@ -48,11 +70,15 @@ def _config_from_args(args: argparse.Namespace) -> PipelineConfig:
             cnn_model_path=args.cnn_model,
         ),
         segment_backend=args.segment_backend,
+        onnx_model_path=args.onnx_model,
+        onnx_threads=args.onnx_threads,
         cellpose_model=args.cellpose_model,
         gpu=args.gpu,
         invert=args.invert,
         clahe=args.clahe,
         tails_count=args.tails,
+        select_best1=args.best1,
+        check_overlap=args.check_overlap,
     )
 
 
