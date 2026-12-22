@@ -66,10 +66,19 @@ def render_overlay(
     if kept_arr.size > 0:
         kept_mask = np.where(np.isin(mask, kept_arr), mask, 0)
         edge = np.zeros(mask.shape, dtype=np.uint8)
+        # forward + backward differences: mark boundary pixels on the kept-fiber
+        # side in all four directions, otherwise top/left arcs adjacent to
+        # background are silently dropped (half-outline bug)
         edge[:-1, :] |= ((kept_mask[:-1, :] != kept_mask[1:, :]) & (kept_mask[:-1, :] > 0)).astype(
             np.uint8
         )
+        edge[1:, :] |= ((kept_mask[1:, :] != kept_mask[:-1, :]) & (kept_mask[1:, :] > 0)).astype(
+            np.uint8
+        )
         edge[:, :-1] |= ((kept_mask[:, :-1] != kept_mask[:, 1:]) & (kept_mask[:, :-1] > 0)).astype(
+            np.uint8
+        )
+        edge[:, 1:] |= ((kept_mask[:, 1:] != kept_mask[:, :-1]) & (kept_mask[:, 1:] > 0)).astype(
             np.uint8
         )
         edge = cv2.dilate(edge, np.ones((2, 2), dtype=np.uint8))
